@@ -53,6 +53,19 @@ h2{font-size:clamp(36px,5vw,52px);line-height:1.05;margin-bottom:28px}
 .row b{font-weight:600}
 .row .go{margin-left:auto;color:var(--muted);width:18px;height:18px}
 .dates{border-top:1px solid var(--line)}
+.occ-intro{color:var(--muted);font-size:19px;max-width:56ch;margin:-12px 0 32px}
+.occ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+.big{position:relative;overflow:hidden;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:84px 28px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:320px}
+.big::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64'%3E%3Cpath d='M0 3Q28 18 56 3' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Cline x1='28' y1='10' x2='28' y2='56' stroke='%23C9A227' stroke-width='1.5'/%3E%3Ccircle cx='28' cy='26' r='7' fill='%23F59E0B'/%3E%3Ccircle cx='28' cy='26' r='3' fill='%23B45309'/%3E%3Ccircle cx='28' cy='42' r='7' fill='%23FFC233'/%3E%3Ccircle cx='28' cy='42' r='3' fill='%23D97706'/%3E%3C/svg%3E") repeat-x center top}
+.big h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,56px);line-height:1.05;margin:0;letter-spacing:.4px}
+.big p{margin:0;color:var(--muted);font-size:19px;max-width:34ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.tags li{border:1px solid rgba(255,209,102,.4);color:var(--gold);border-radius:999px;padding:6px 14px;font-size:15px}
+.olist{list-style:none;margin:0;padding:0 24px;background:var(--surf);border:1px solid var(--line);border-radius:20px}
+.olist li{padding:20px 0}
+.olist li+li{border-top:1px solid var(--line)}
+.olist b{display:block;font-weight:600;font-size:18px}
+.olist span{color:var(--muted)}
 .enq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:20px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;counter-increment:s}
@@ -67,7 +80,7 @@ textarea{min-height:96px;resize:vertical}
 .note{color:var(--muted);font-size:14px;margin:0}
 .string{position:relative;height:24px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:20px 32px;color:var(--muted);font-size:15px}
-@media(max-width:860px){.hero,.enq,.reach{grid-template-columns:minmax(0,1fr)}.hero{gap:40px;padding-block:16px 56px}.stage{justify-self:center;max-width:420px}.enq{gap:32px}}
+@media(max-width:860px){.hero,.enq,.reach,.occ{grid-template-columns:minmax(0,1fr)}.hero{gap:40px;padding-block:16px 56px}.stage{justify-self:center;max-width:420px}.enq{gap:32px}}
 @media(max-width:560px){.toran{height:64px;background-size:56px 65px}header .btn span{display:none}header .btn{padding:12px}form{grid-template-columns:minmax(0,1fr);padding:20px}.stage{padding:20px}section{padding-block:48px}.ctas .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:no-preference){.bulb{animation:tw 1.1s steps(1,end) infinite}.bulb.b{animation-delay:-.55s}.btn,.row{transition:background .15s ease-out}}
 @keyframes tw{0%{opacity:1}50%{opacity:.25}}
@@ -92,6 +105,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </div>
   <div class="stage js-bulbs" data-inset="12"><img src="assets/duo.jpg" alt="Ashutosh and Sandhya of Desi Duo posing together" width="707" height="900"></div>
 </div>
+
+<section id="occasions"><div class="wrap">
+  <h2>What we choreograph</h2>
+  <p class="occ-intro">Any occasion where you want to dance on stage. We create the routine for your song and group, then teach it to you step by step, at your pace.</p>
+  <div class="occ">
+    <div class="big">
+      <h3>Sangeet &amp; shaadi</h3>
+      <p>The bride, the groom, both families and every cousin who says they can't dance.</p>
+      <ul class="tags">
+        <li>Couple entry</li><li>Bride &amp; groom duet</li><li>Family acts</li><li>Friends' group</li><li>Grand finale</li>
+      </ul>
+    </div>
+    <ul class="olist">
+      <li><b>School &amp; college events</b><span>Annual days, farewells and fests, for solo dancers or whole classes.</span></li>
+      <li><b>Birthdays &amp; anniversaries</b><span>A surprise performance for your parents, partner or best friend.</span></li>
+      <li><b>Office &amp; society events</b><span>Team performances for company parties and festival celebrations.</span></li>
+      <li><b>Something else?</b><span>Tell us the occasion and we'll build a routine for it.</span></li>
+    </ul>
+  </div>
+</div></section>
 
 <section id="contact"><div class="wrap">
   <h2>Reach us</h2>
@@ -119,16 +152,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div>
     <h2>Check our dates</h2>
     <ol class="steps">
-      <li><b>Send your date</b><span>Function date, city, songs and who's dancing.</span></li>
+      <li><b>Send your date</b><span>Occasion, date, city, songs and who's dancing.</span></li>
       <li><b>We build the act</b><span>Steps made for your family's level, not a pro's.</span></li>
       <li><b>Own the stage</b><span>Short, fun rehearsals, then your moment at the Sangeet.</span></li>
     </ol>
   </div>
   <form id="enq" novalidate>
     <label>Your name<input id="f-name" name="name" autocomplete="name"></label>
-    <label>Function date<input id="f-date" name="date" type="date"></label>
+    <label>Occasion
+      <select id="f-occ" name="occasion">
+        <option>Sangeet or wedding</option>
+        <option>School or college event</option>
+        <option>Birthday or anniversary</option>
+        <option>Office or society event</option>
+        <option>Something else</option>
+      </select>
+    </label>
+    <label>Event date<input id="f-date" name="date" type="date"></label>
     <label>City<input id="f-city" name="city" value="Mumbai"></label>
-    <label>Who's performing
+    <label class="full">Who's performing
       <select id="f-who" name="who">
         <option>Couple</option>
         <option>Family &amp; friends</option>
@@ -194,7 +236,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     e.preventDefault();
     const lines = ['Hi Desi Duo,'];
     if (val('f-name')) lines.push("I'm " + val('f-name') + '.');
-    lines.push("I'd like Sangeet choreography" + (val('f-date') ? ' for ' + nice(val('f-date')) : '') + (val('f-city') ? ' in ' + val('f-city') : '') + '.');
+    lines.push("I'd like dance choreography (" + val('f-occ') + ")" + (val('f-date') ? ' for ' + nice(val('f-date')) : '') + (val('f-city') ? ' in ' + val('f-city') : '') + '.');
     lines.push('Performing: ' + val('f-who') + '.');
     if (val('f-msg')) lines.push(val('f-msg'));
     const a = document.createElement('a');
